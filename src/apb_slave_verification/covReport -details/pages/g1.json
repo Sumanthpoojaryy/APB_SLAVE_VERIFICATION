@@ -1,0 +1,10 @@
+var g_data = {
+g1428:[{dummy:0},
+{name:'input_cov',f:1,type:1,id:1433,tb:'42',h:'35',m:'7',hp:'83.33%',cov:['87.14%','Y'],g:'100.00%',gp:['87.14%','Y'],opts:[[],['merge_instance','auto(true)']],parent:'1428'},
+{name:'output_cov',f:1,type:1,id:1441,tb:'8',h:'6',m:'2',hp:'75.00%',cov:['75.00%','Y'],g:'100.00%',gp:['75.00%','Y'],opts:[[],['merge_instance','auto(true)']],parent:'1428'}],
+g1992:[{dummy:0},
+{name:'input_cov',f:1,type:1,id:1997,tb:'42',h:'35',m:'7',hp:'83.33%',cov:['87.14%','Y'],g:'100.00%',gp:['87.14%','Y'],opts:[[],['merge_instance','true']],parent:'1992'},
+{name:'output_cov',f:1,type:1,id:2005,tb:'8',h:'6',m:'2',hp:'75.00%',cov:['75.00%','Y'],g:'100.00%',gp:['75.00%','Y'],opts:[[],['merge_instance','true']],parent:'1992'}],
+dummyEnd:0
+};
+processCovergroupsData(g_data);

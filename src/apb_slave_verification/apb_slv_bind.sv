@@ -1,5 +1,5 @@
 bind apb_slv_interface apb_slv_assertion assertion_inst( 
-  .PCLK(PCLk),
+  .PCLK(PCLK),
   .PRESETn(PRESETn),
   .PSTRB(PSTRB),
   .PSEL(PSEL),
@@ -8,5 +8,6 @@ bind apb_slv_interface apb_slv_assertion assertion_inst(
   .PWDATA(PWDATA),
   .PADDR(PADDR),
   .PRDATA(PRDATA),
-  .PREADY(PREADY)
+  .PREADY(PREADY),
+  .PSLVERR(PSLVERR)
 );

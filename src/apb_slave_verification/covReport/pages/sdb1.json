@@ -1,0 +1,11 @@
+var g_db_data = {
+'102':1,
+'13':1,
+'10':1,
+'1359':1,
+'1060':1,
+'1900':1,
+'4':1,
+'dummyEnd':1
+};
+processScopesDbFile(g_db_data);

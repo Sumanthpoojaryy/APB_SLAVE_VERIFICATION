@@ -1,0 +1,23 @@
+var g_data = {
+a196:{
+scopes:[{s:'10',b:'0',val:'top'},{s:'13',b:'0',val:'intf'},{s:'102',b:'0',val:'assertion_inst'},{link:'z.htm?f=0&s=196',val:'#ublk#60661918#23'}]
+,assertions:[{dummy:0},{cr:'c',c:'g',z:'immed__25',fc:'Gr',pc:'Gr',h0:'0',h1:'1'}
+],
+},
+a7:{
+scopes:[{link:'z.htm?f=0&s=7',val:'work.apb_slv_assertion'}]
+,assertions:[{dummy:0},{cr:'c',c:'g',z:'assert__slave_err_validity',fc:'Gr',pc:'Gr',h0:'0',h1:'302',h2:'904',h3:'598',h4:'4',h5:'0',h6:'1'}
+,{cr:'c',c:'g',z:'assert__slaveerr_check',fc:'Gr',pc:'Gr',h0:'0',h1:'300',h2:'904',h3:'600',h4:'4',h5:'0',h6:'1'}
+,{cr:'c',c:'g',z:'assert__unknown_check',fc:'Gr',pc:'Gr',h0:'0',h1:'900',h2:'904',h3:'0',h4:'4',h5:'0',h6:'1'}
+],
+},
+a102:{
+scopes:[{s:'10',b:'1',val:'top'},{s:'13',b:'1',val:'intf'},{link:'z.htm?f=0&s=102',val:'assertion_inst'}]
+,assertions:[{dummy:0},{cr:'c',c:'g',z:'assert__slave_err_validity',fc:'Gr',pc:'Gr',h0:'0',h1:'302',h2:'904',h3:'598',h4:'4',h5:'0',h6:'1'}
+,{cr:'c',c:'g',z:'assert__slaveerr_check',fc:'Gr',pc:'Gr',h0:'0',h1:'300',h2:'904',h3:'600',h4:'4',h5:'0',h6:'1'}
+,{cr:'c',c:'g',z:'assert__unknown_check',fc:'Gr',pc:'Gr',h0:'0',h1:'900',h2:'904',h3:'0',h4:'4',h5:'0',h6:'1'}
+],
+},
+dummyEnd:0
+};
+processAssertionsData(g_data,1);

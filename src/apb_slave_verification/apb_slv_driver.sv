@@ -29,8 +29,7 @@ class apb_slv_driver extends uvm_driver #(apb_slv_sequence_item);
 	endtask : run_phase
 
 	virtual task drive();
-      if(req.PENABLE)begin
-        wait(vif.PREADY);
+        wait(vif.PREADY == 1)
         vif.PADDR <= req.PADDR;
         vif.PSEL <= req.PSEL;
         vif.PENABLE <= req.PENABLE;
@@ -41,23 +40,10 @@ class apb_slv_driver extends uvm_driver #(apb_slv_sequence_item);
         @(vif.driver_cb);
         ->active_monitor_trigger;
        `uvm_info("DRIVER",$sformatf("driving sequence_item @=%0t",$time),UVM_MEDIUM)
-        if(req.PSEL && req.PENABLE)begin
+        if(vif.PSEL && vif.PENABLE)begin
           @(vif.driver_cb);
            ->passive_monitor_trigger;
         end
-      end
-      else begin
-        vif.PADDR <= req.PADDR;
-        vif.PSEL <= req.PSEL;
-        vif.PENABLE <= req.PENABLE;
-        vif.PWRITE <= req.PWRITE;
-        vif.PWDATA <= req.PWDATA;
-        vif.PSTRB <= req.PSTRB;
-        req.print();
-        @(vif.driver_cb);
-        ->active_monitor_trigger;
-       `uvm_info("DRIVER",$sformatf("driving sequence_item @=%0t",$time),UVM_MEDIUM)
-      end
 	endtask : drive
 endclass : apb_slv_driver
 

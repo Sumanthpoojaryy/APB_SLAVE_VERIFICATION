@@ -1,18 +1,28 @@
 QuestaSim vlog 10.6c Compiler 2017.07 Jul 25 2017
-Start time: 21:59:21 on Dec 07,2025
-vlog -sv "+acc" "+cover" "+fcover" -l apb_slv.log apb_slv_top.sv 
-** Note: (vlog-2286) apb_slv_top.sv(3): Using implicit +incdir+/tools/mentor/questasim_10.6c/questasim/uvm-1.1d/../verilog_src/uvm-1.1d/src from import uvm_pkg
+Start time: 23:14:06 on Dec 08,2025
+vlog "+define+UVM_NO_DPI" -sv "+acc" "+cover" "+fcover" -l apb_slv.log apb_slv_top.sv "+incdir+/tools/mentor/questasim_10.6c/questasim/uvm-1.1d/../verilog_src/uvm-1.1d/src" 
 -- Compiling package apb_pkg
 -- Importing package mtiUvm.uvm_pkg (uvm-1.1d Built-in)
-** Warning: ** while parsing file included at apb_slv_top.sv(4)
+** Warning: ** while parsing file included at apb_slv_top.sv(3)
 ** while parsing file included at apb_pkg.sv(6)
-** at apb_slv_sequence.sv(189): (vlog-2597) '3221225471' is being treated as 32-bit signed integer and will overflow.
+** while parsing macro expansion: 'uvm_do_with' starting at apb_slv_sequence.sv(93)
+** at apb_slv_sequence.sv(93): (vlog-2597) '3435973835' is being treated as 32-bit signed integer and will overflow.
+** Warning: ** while parsing file included at apb_slv_top.sv(3)
+** while parsing file included at apb_pkg.sv(6)
+** at apb_slv_sequence.sv(127): (vlog-2597) '3435973836' is being treated as 32-bit signed integer and will overflow.
+** Warning: ** while parsing file included at apb_slv_top.sv(3)
+** while parsing file included at apb_pkg.sv(6)
+** at apb_slv_sequence.sv(127): (vlog-2597) '4294967295' is being treated as 32-bit signed integer and will overflow.
 -- Compiling interface apb_slv_interface
+-- Compiling interface apb_slv_assertion
+-- Compiling package apb_slv_top_sv_unit
 -- Compiling module apb_slave
 -- Compiling module top
 -- Importing package apb_pkg
+-- Importing package mtiUvm.uvm_pkg (uvm-1.1d Built-in)
 
 Top level modules:
 	top
-End time: 21:59:21 on Dec 07,2025, Elapsed time: 0:00:00
-Errors: 0, Warnings: 1
+** Warning: (vlog-2650) 'bind' found in compilation unit scope. Please use -cuname to ensure that 'bind' gets elaborated.
+End time: 23:14:07 on Dec 08,2025, Elapsed time: 0:00:01
+Errors: 0, Warnings: 4

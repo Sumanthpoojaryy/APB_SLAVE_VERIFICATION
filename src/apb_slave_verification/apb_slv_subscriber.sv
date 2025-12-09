@@ -9,30 +9,25 @@ class apb_slv_subscriber extends uvm_subscriber#(apb_slv_sequence_item);
 	`uvm_component_utils(apb_slv_subscriber)
 
 	covergroup input_cov();
-		PSELX: coverpoint input_trans.PSEL;
-		PENABLE: coverpoint input_trans.PENABLE;
-		PWRITE: coverpoint input_trans.PWRITE;
-      PADDR: coverpoint input_trans.PADDR{
-        									option.auto_bin_max = 5;
+		SLAVE_SELECT: coverpoint input_trans.PSEL;
+		ENABLE_CHECK: coverpoint input_trans.PENABLE;
+		WRITE_READ_CHECK: coverpoint input_trans.PWRITE;
+      ADDRESS_CHECK: coverpoint input_trans.PADDR{
+        									option.auto_bin_max = 3;
 					                      }
-		PWDATA: coverpoint input_trans.PWDATA{
-          									   option.auto_bin_max = 5;
+		WRITE_DATA_CHECK: coverpoint input_trans.PWDATA{
+          									   option.auto_bin_max = 3;
 	                                         }
-		PSTRB: coverpoint input_trans.PSTRB;
-		PADDRxPWDATA: cross PADDR, PWDATA;
+		STROBE_CHECK: coverpoint input_trans.PSTRB;
+		PADDRxPWRITE: cross ADDRESS_CHECK,WRITE_READ_CHECK;
 	endgroup : input_cov
 	
 	covergroup output_cov();
-		PREADY: coverpoint output_trans.PREADY;
-		PSLVERR: coverpoint output_trans.PSLVERR;
-		PRDATA: coverpoint output_trans.PRDATA{
-          										option.auto_bin_max = 4;
+		PREADY_CHECK: coverpoint output_trans.PREADY;
+		SLV_ERROR_CHECK: coverpoint output_trans.PSLVERR;
+		READ_DATA_CHECK: coverpoint output_trans.PRDATA{
+          										option.auto_bin_max = 3;
 	                                        }
-/*          prdata_byte_0: coverpoint output_trans.PRDATA[7:0]  { bins hit = {[0:255]}; }
-      prdata_byte_1: coverpoint output_trans.PRDATA[15:8] { bins hit = {[0:255]}; }
-      prdata_byte_2: coverpoint output_trans.PRDATA[23:16]{ bins hit = {[0:255]}; }
-      prdata_byte_3: coverpoint output_trans.PRDATA[31:24]{ bins hit = {[0:255]}; }
-*/
 	endgroup : output_cov
 
   function new (string name = "apb_slv_subscriber", uvm_component parent = null);

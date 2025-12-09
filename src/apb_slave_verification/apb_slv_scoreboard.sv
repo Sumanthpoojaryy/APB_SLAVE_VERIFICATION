@@ -2,7 +2,7 @@
 `uvm_analysis_imp_decl(_passive_mon)
 class apb_slv_scoreboard extends uvm_scoreboard;
   `uvm_component_utils(apb_slv_scoreboard)
-  
+  virtual apb_slv_interface vif;
   uvm_analysis_imp_active_mon#(apb_slv_sequence_item,apb_slv_scoreboard) act_mon_imp;
   uvm_analysis_imp_passive_mon#(apb_slv_sequence_item,apb_slv_scoreboard) pass_mon_imp;
   
@@ -20,6 +20,11 @@ class apb_slv_scoreboard extends uvm_scoreboard;
     super.new(name,parent);
     act_mon_imp = new("act_mon_imp",this);
     pass_mon_imp = new("pass_mon_imp",this);
+  endfunction
+
+  function void build_phase(uvm_phase phase);
+   if(!uvm_config_db #(virtual apb_slv_interface)::get(this, "", "vif", vif))
+     `uvm_fatal(get_type_name(), $sformatf("Note set at top"));
   endfunction
   
   function write_active_mon(apb_slv_sequence_item t);
@@ -45,7 +50,7 @@ class apb_slv_scoreboard extends uvm_scoreboard;
 
     exp_rdata   = '0;
     exp_pslverr = 0;
-
+    if(vif.PRESETn)begin
     if (inp.PENABLE && inp.PWRITE) begin
 
       if (inp.PADDR < `MEM_DEPTH) begin
@@ -104,7 +109,12 @@ class apb_slv_scoreboard extends uvm_scoreboard;
       	end
       end
     end
-
+   end
+   else begin
+     foreach(mem[i])begin
+       mem[i] = 0;
+     end
+   end
   endtask
 
   function void report_phase(uvm_phase phase);

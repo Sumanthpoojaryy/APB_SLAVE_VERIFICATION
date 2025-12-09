@@ -1,0 +1,220 @@
+var g_data = {
+e8:[{dummy:0}
+,{anchor:'cvg205',cr:'c',items:[{s:'3',x:'FE',z:'(PSEL & PENABLE)',c:'G',p:'100.00',d:'0',F:'1'}
+,{}
+,{z:'PSEL',c:'g',r:'',i:''}
+,{z:'PENABLE',c:'g',r:'',i:''}
+,{}
+,{n:'1',z:'PSEL_0',h1:'1',t:'e',c1:'PENABLE'}
+,{n:'2',z:'PSEL_1',h1:'1',t:'e',c1:'PENABLE'}
+,{n:'3',z:'PENABLE_0',h1:'1',t:'e',c1:'PSEL'}
+,{n:'4',z:'PENABLE_1',h1:'1',t:'e',c1:'PSEL'}
+]}
+,{anchor:'cvg207',cr:'c',items:[{s:'3',x:'FE',z:'(transfer & PWRITE)',c:'G',p:'100.00',d:'0',F:'1'}
+,{}
+,{z:'transfer',c:'g',r:'',i:''}
+,{z:'PWRITE',c:'g',r:'',i:''}
+,{}
+,{n:'1',z:'transfer_0',h1:'1',t:'e',c1:'PWRITE'}
+,{n:'2',z:'transfer_1',h1:'1',t:'e',c1:'PWRITE'}
+,{n:'3',z:'PWRITE_0',h1:'1',t:'e',c1:'transfer'}
+,{n:'4',z:'PWRITE_1',h1:'1',t:'e',c1:'transfer'}
+]}
+,{anchor:'cvg209',cr:'c',items:[{s:'3',x:'FE',z:'(transfer & ~PWRITE)',c:'G',p:'100.00',d:'0',F:'1'}
+,{}
+,{z:'transfer',c:'g',r:'',i:''}
+,{z:'PWRITE',c:'g',r:'',i:''}
+,{}
+,{n:'1',z:'transfer_0',h1:'1',t:'e',c1:'~PWRITE'}
+,{n:'2',z:'transfer_1',h1:'1',t:'e',c1:'~PWRITE'}
+,{n:'3',z:'PWRITE_0',h1:'1',t:'e',c1:'transfer'}
+,{n:'4',z:'PWRITE_1',h1:'1',t:'e',c1:'transfer'}
+]}
+,{anchor:'cvg211',cr:'c',items:[{s:'3',x:'FE',z:'(transfer & ~addr_valid)',c:'G',p:'100.00',d:'0',F:'1'}
+,{}
+,{z:'transfer',c:'g',r:'',i:''}
+,{z:'addr_valid',c:'g',r:'',i:''}
+,{}
+,{n:'1',z:'transfer_0',h1:'1',t:'e',c1:'~addr_valid'}
+,{n:'2',z:'transfer_1',h1:'1',t:'e',c1:'~addr_valid'}
+,{n:'3',z:'addr_valid_0',h1:'1',t:'e',c1:'transfer'}
+,{n:'4',z:'addr_valid_1',h1:'1',t:'e',c1:'transfer'}
+]}
+],
+c8:[{dummy:0}
+,{anchor:'cvg213',cr:'c',items:[{s:'3',x:'FC',z:'(write_enable && addr_valid)',c:'G',p:'100.00',d:'0',F:'1'}
+,{}
+,{z:'write_enable',c:'g',r:'',i:''}
+,{z:'addr_valid',c:'g',r:'',i:''}
+,{}
+,{n:'1',z:'write_enable_0',h1:'1',t:'c',c1:'-'}
+,{n:'2',z:'write_enable_1',h1:'1',t:'c',c1:'addr_valid'}
+,{n:'3',z:'addr_valid_0',h1:'1',t:'c',c1:'write_enable'}
+,{n:'4',z:'addr_valid_1',h1:'1',t:'c',c1:'write_enable'}
+]}
+,{anchor:'cvg215',cr:'c',items:[{s:'3',x:'FC',z:'(read_enable && addr_valid)',c:'G',p:'100.00',d:'0',F:'1'}
+,{}
+,{z:'read_enable',c:'g',r:'',i:''}
+,{z:'addr_valid',c:'g',r:'',i:''}
+,{}
+,{n:'1',z:'read_enable_0',h1:'1',t:'c',c1:'-'}
+,{n:'2',z:'read_enable_1',h1:'1',t:'c',c1:'addr_valid'}
+,{n:'3',z:'addr_valid_0',h1:'1',t:'c',c1:'read_enable'}
+,{n:'4',z:'addr_valid_1',h1:'1',t:'c',c1:'read_enable'}
+]}
+,{anchor:'cvg217',items:[{s:'3',x:'FC',z:'(read_enable && ~addr_valid)',c:'Y',p:'50.00',d:'0',F:'1'}
+,{}
+,{z:'read_enable',c:'g',r:'',i:''}
+,{z:'addr_valid',c:'r',r:'\'_1\' not hit',i:'Hit \'_1\''}
+,{}
+,{n:'1',z:'read_enable_0',h1:'1',t:'c',c1:'-'}
+,{n:'2',z:'read_enable_1',h1:'1',t:'c',c1:'~addr_valid'}
+,{n:'3',z:'addr_valid_0',h1:'1',t:'c',c1:'read_enable'}
+,{n:'4',z:'addr_valid_1',h1:'0',t:'c',c1:'read_enable'}
+]}
+],
+e198:[{dummy:0}
+,{anchor:'cvg205',cr:'c',items:[{s:'3',x:'FE',z:'(PSEL & PENABLE)',c:'G',p:'100.00',d:'0',F:'1'}
+,{}
+,{z:'PSEL',c:'g',r:'',i:''}
+,{z:'PENABLE',c:'g',r:'',i:''}
+,{}
+,{n:'1',z:'PSEL_0',h1:'1',t:'e',c1:'PENABLE'}
+,{n:'2',z:'PSEL_1',h1:'1',t:'e',c1:'PENABLE'}
+,{n:'3',z:'PENABLE_0',h1:'1',t:'e',c1:'PSEL'}
+,{n:'4',z:'PENABLE_1',h1:'1',t:'e',c1:'PSEL'}
+]}
+,{anchor:'cvg207',cr:'c',items:[{s:'3',x:'FE',z:'(transfer & PWRITE)',c:'G',p:'100.00',d:'0',F:'1'}
+,{}
+,{z:'transfer',c:'g',r:'',i:''}
+,{z:'PWRITE',c:'g',r:'',i:''}
+,{}
+,{n:'1',z:'transfer_0',h1:'1',t:'e',c1:'PWRITE'}
+,{n:'2',z:'transfer_1',h1:'1',t:'e',c1:'PWRITE'}
+,{n:'3',z:'PWRITE_0',h1:'1',t:'e',c1:'transfer'}
+,{n:'4',z:'PWRITE_1',h1:'1',t:'e',c1:'transfer'}
+]}
+,{anchor:'cvg209',cr:'c',items:[{s:'3',x:'FE',z:'(transfer & ~PWRITE)',c:'G',p:'100.00',d:'0',F:'1'}
+,{}
+,{z:'transfer',c:'g',r:'',i:''}
+,{z:'PWRITE',c:'g',r:'',i:''}
+,{}
+,{n:'1',z:'transfer_0',h1:'1',t:'e',c1:'~PWRITE'}
+,{n:'2',z:'transfer_1',h1:'1',t:'e',c1:'~PWRITE'}
+,{n:'3',z:'PWRITE_0',h1:'1',t:'e',c1:'transfer'}
+,{n:'4',z:'PWRITE_1',h1:'1',t:'e',c1:'transfer'}
+]}
+,{anchor:'cvg211',cr:'c',items:[{s:'3',x:'FE',z:'(transfer & ~addr_valid)',c:'G',p:'100.00',d:'0',F:'1'}
+,{}
+,{z:'transfer',c:'g',r:'',i:''}
+,{z:'addr_valid',c:'g',r:'',i:''}
+,{}
+,{n:'1',z:'transfer_0',h1:'1',t:'e',c1:'~addr_valid'}
+,{n:'2',z:'transfer_1',h1:'1',t:'e',c1:'~addr_valid'}
+,{n:'3',z:'addr_valid_0',h1:'1',t:'e',c1:'transfer'}
+,{n:'4',z:'addr_valid_1',h1:'1',t:'e',c1:'transfer'}
+]}
+],
+c198:[{dummy:0}
+,{anchor:'cvg213',cr:'c',items:[{s:'3',x:'FC',z:'(write_enable && addr_valid)',c:'G',p:'100.00',d:'0',F:'1'}
+,{}
+,{z:'write_enable',c:'g',r:'',i:''}
+,{z:'addr_valid',c:'g',r:'',i:''}
+,{}
+,{n:'1',z:'write_enable_0',h1:'1',t:'c',c1:'-'}
+,{n:'2',z:'write_enable_1',h1:'1',t:'c',c1:'addr_valid'}
+,{n:'3',z:'addr_valid_0',h1:'1',t:'c',c1:'write_enable'}
+,{n:'4',z:'addr_valid_1',h1:'1',t:'c',c1:'write_enable'}
+]}
+,{anchor:'cvg215',cr:'c',items:[{s:'3',x:'FC',z:'(read_enable && addr_valid)',c:'G',p:'100.00',d:'0',F:'1'}
+,{}
+,{z:'read_enable',c:'g',r:'',i:''}
+,{z:'addr_valid',c:'g',r:'',i:''}
+,{}
+,{n:'1',z:'read_enable_0',h1:'1',t:'c',c1:'-'}
+,{n:'2',z:'read_enable_1',h1:'1',t:'c',c1:'addr_valid'}
+,{n:'3',z:'addr_valid_0',h1:'1',t:'c',c1:'read_enable'}
+,{n:'4',z:'addr_valid_1',h1:'1',t:'c',c1:'read_enable'}
+]}
+,{anchor:'cvg217',items:[{s:'3',x:'FC',z:'(read_enable && ~addr_valid)',c:'Y',p:'50.00',d:'0',F:'1'}
+,{}
+,{z:'read_enable',c:'g',r:'',i:''}
+,{z:'addr_valid',c:'r',r:'\'_1\' not hit',i:'Hit \'_1\''}
+,{}
+,{n:'1',z:'read_enable_0',h1:'1',t:'c',c1:'-'}
+,{n:'2',z:'read_enable_1',h1:'1',t:'c',c1:'~addr_valid'}
+,{n:'3',z:'addr_valid_0',h1:'1',t:'c',c1:'read_enable'}
+,{n:'4',z:'addr_valid_1',h1:'0',t:'c',c1:'read_enable'}
+]}
+],
+c1332:[{dummy:0}
+,{anchor:'cvg1336',cr:'c',items:[{s:'3',x:'FC',z:'(vif.PSEL && vif.PENABLE)',c:'G',p:'100.00',d:'0',F:'1'}
+,{}
+,{z:'vif.PSEL',c:'g',r:'',i:''}
+,{z:'vif.PENABLE',c:'g',r:'',i:''}
+,{}
+,{n:'1',z:'vif.PSEL_0',h1:'1',t:'c',c1:'-'}
+,{n:'2',z:'vif.PSEL_1',h1:'1',t:'c',c1:'vif.PENABLE'}
+,{n:'3',z:'vif.PENABLE_0',h1:'1',t:'c',c1:'vif.PSEL'}
+,{n:'4',z:'vif.PENABLE_1',h1:'1',t:'c',c1:'vif.PSEL'}
+]}
+],
+c1397:[{dummy:0}
+,{anchor:'cvg1414',items:[{s:'3',x:'FC',z:'(inp.PENABLE && inp.PWRITE)',c:'Y',p:'50.00',d:'0',F:'1'}
+,{}
+,{z:'inp.PENABLE',c:'r',r:'\'_0\' not hit',i:'Hit \'_0\''}
+,{z:'inp.PWRITE',c:'g',r:'',i:''}
+,{}
+,{n:'1',z:'inp.PENABLE_0',h1:'0',t:'c',c1:'-'}
+,{n:'2',z:'inp.PENABLE_1',h1:'1',t:'c',c1:'inp.PWRITE'}
+,{n:'3',z:'inp.PWRITE_0',h1:'1',t:'c',c1:'inp.PENABLE'}
+,{n:'4',z:'inp.PWRITE_1',h1:'1',t:'c',c1:'inp.PENABLE'}
+]}
+,{anchor:'cvg1416',cr:'m',items:[{s:'3',x:'FC',z:'(inp.PENABLE && ~inp.PWRITE)',c:'R',p:'0.00',d:'0',F:'1'}
+,{}
+,{z:'inp.PENABLE',c:'r',r:'\'_0\' not hit',i:'Hit \'_0\''}
+,{z:'inp.PWRITE',c:'r',r:'\'_1\' not hit',i:'Hit \'_1\''}
+,{}
+,{n:'1',z:'inp.PENABLE_0',h1:'0',t:'c',c1:'-'}
+,{n:'2',z:'inp.PENABLE_1',h1:'1',t:'c',c1:'~inp.PWRITE'}
+,{n:'3',z:'inp.PWRITE_0',h1:'1',t:'c',c1:'inp.PENABLE'}
+,{n:'4',z:'inp.PWRITE_1',h1:'0',t:'c',c1:'inp.PENABLE'}
+]}
+],
+c1873:[{dummy:0}
+,{anchor:'cvg1877',cr:'c',items:[{s:'3',x:'FC',z:'(vif.PSEL && vif.PENABLE)',c:'G',p:'100.00',d:'0',F:'1'}
+,{}
+,{z:'vif.PSEL',c:'g',r:'',i:''}
+,{z:'vif.PENABLE',c:'g',r:'',i:''}
+,{}
+,{n:'1',z:'vif.PSEL_0',h1:'1',t:'c',c1:'-'}
+,{n:'2',z:'vif.PSEL_1',h1:'1',t:'c',c1:'vif.PENABLE'}
+,{n:'3',z:'vif.PENABLE_0',h1:'1',t:'c',c1:'vif.PSEL'}
+,{n:'4',z:'vif.PENABLE_1',h1:'1',t:'c',c1:'vif.PSEL'}
+]}
+],
+c1938:[{dummy:0}
+,{anchor:'cvg1955',items:[{s:'3',x:'FC',z:'(inp.PENABLE && inp.PWRITE)',c:'Y',p:'50.00',d:'0',F:'1'}
+,{}
+,{z:'inp.PENABLE',c:'r',r:'\'_0\' not hit',i:'Hit \'_0\''}
+,{z:'inp.PWRITE',c:'g',r:'',i:''}
+,{}
+,{n:'1',z:'inp.PENABLE_0',h1:'0',t:'c',c1:'-'}
+,{n:'2',z:'inp.PENABLE_1',h1:'1',t:'c',c1:'inp.PWRITE'}
+,{n:'3',z:'inp.PWRITE_0',h1:'1',t:'c',c1:'inp.PENABLE'}
+,{n:'4',z:'inp.PWRITE_1',h1:'1',t:'c',c1:'inp.PENABLE'}
+]}
+,{anchor:'cvg1957',cr:'m',items:[{s:'3',x:'FC',z:'(inp.PENABLE && ~inp.PWRITE)',c:'R',p:'0.00',d:'0',F:'1'}
+,{}
+,{z:'inp.PENABLE',c:'r',r:'\'_0\' not hit',i:'Hit \'_0\''}
+,{z:'inp.PWRITE',c:'r',r:'\'_1\' not hit',i:'Hit \'_1\''}
+,{}
+,{n:'1',z:'inp.PENABLE_0',h1:'0',t:'c',c1:'-'}
+,{n:'2',z:'inp.PENABLE_1',h1:'1',t:'c',c1:'~inp.PWRITE'}
+,{n:'3',z:'inp.PWRITE_0',h1:'1',t:'c',c1:'inp.PENABLE'}
+,{n:'4',z:'inp.PWRITE_1',h1:'0',t:'c',c1:'inp.PENABLE'}
+]}
+],
+dummyEnd:0
+};
+processCondExprData(g_data);

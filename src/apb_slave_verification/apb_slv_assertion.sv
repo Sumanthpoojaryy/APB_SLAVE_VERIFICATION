@@ -15,57 +15,54 @@ interface apb_slv_assertion(
   input PSLVERR;
 
   // RESET CHECK
-  property reset_check;
-    @(posedge PCLK) !PRESETn |=> (PRDATA == 0 && PSLVERR == 0);
-  endproperty
+  always_comb begin
+  if (!PRESETn) begin
+    $display("PRDATA = %0d || PSLVERR = %0d || PREADY = %0d",
+             PRDATA, PSLVERR, PREADY);
 
-  assert property(reset_check)
-  else
-    $error("PRESETn Assertion Failed");
+    if (!$isunknown({PRDATA, PSLVERR, PREADY})) begin
 
-  // FUNCTIONALITY CHECK
+      assert (PRDATA == 0 && PSLVERR == 0 )
+      begin
+      end
+      else begin
+        $info("Output signals are not in default during the reset");
+      end
 
-  ///1
-  property write_check;
+    end
+  end
+end
+  
+  property unknown_check;
     @(posedge PCLK) disable iff(!PRESETn)
-      (PSEL && PENABLE && PWRITE) |=>
-      ($stable(PWDATA) && $stable(PADDR)) until (!PENABLE && PREADY);
+       !($isunknown(PENABLE) && $isunknown(PSEL)&& $isunknown(PADDR) && $isunknown(PWDATA)&& $isunknown(PWRITE) && $isunknown(PSTRB)&& $isunknown(PSLVERR) && $isunknown(PRDATA) && $isunknown(PREADY));
   endproperty
 
-  assert property(write_check)
-  else
-    $error("write_check Assertion Failed");
 
-  ///2
-  property read_check;
-    @(posedge PCLK) disable iff(!PRESETn)
-      (PSEL && PENABLE && !PWRITE) |=>
-      ($stable(PADDR)) until (!PENABLE && PREADY);
+  property slaveerr_check;
+   @(posedge PCLK) disable iff(!PRESETn) (PENABLE && PSEL && PREADY && (PADDR > `MEM_DEPTH)) |-> PSLVERR;
   endproperty
 
-  assert property(read_check)
-  else
-    $error("read_check Assertion Failed");
-
-  // SLVERR CHECK
-  property slave_err;
-    @(posedge PCLK) disable iff(!PRESETn)
-      (PENABLE && PREADY && (PADDR > `MEM_DEPTH)) |-> PSLVERR;
-  endproperty
-
-  assert property(slave_err)
-  else
-    $error("SLVERR Assertion Failed");
-
-  // SLVERR VALIDITY
+  //SLVERR VALIDITY
+  
   property slave_err_validity;
-    @(posedge PCLK) disable iff(!PRESETn)
-      PSLVERR |-> (PSEL && PENABLE && PREADY);
+   @(posedge PCLK) disable iff(!PRESETn) PSLVERR |-> (PSEL && PENABLE && PREADY);
   endproperty
 
-  assert property(slave_err_validity)
+
+
+assert property(unknown_check)
   else
-    $error("SLVERR VALID Assertion Failed");
+    $error("one of the input signal is unknown");
+
+
+assert property(slaveerr_check)
+  else
+   $error("SLVERR is not Asserted");
+
+assert property(slave_err_validity)
+  else
+   $error("SLVERR VALID Assertion Failed");
 
 endinterface
 

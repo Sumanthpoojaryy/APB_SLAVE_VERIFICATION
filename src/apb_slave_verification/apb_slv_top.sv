@@ -1,10 +1,9 @@
-// Code your testbench here
-// or browse Examples
+
 `include "uvm_macros.svh"
 `include "apb_pkg.sv"
 `include "apb_slv_interface.sv"
-//`include "apb_slv_bind.sv"
-//`include "apb_slv_assertion.sv"
+`include "apb_slv_assertion.sv"
+`include "apb_slv_bind.sv"
 `include "design.v"
 module top;
   bit PCLK;
